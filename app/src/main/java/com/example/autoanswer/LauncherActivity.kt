@@ -3,8 +3,10 @@ package com.example.autoanswer
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.view.Gravity
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -25,6 +27,12 @@ class LauncherActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(24, 48, 24, 24)
         }
+        val accessButton = Button(this).apply {
+            text = "تفعيل خدمة الوصول"
+            setOnClickListener {
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+        }
         val list = ListView(this).apply {
             adapter = ArrayAdapter(
                 this@LauncherActivity,
@@ -38,6 +46,7 @@ class LauncherActivity : Activity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(title)
+            addView(accessButton)
             addView(list)
         })
     }
